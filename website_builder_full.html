@@ -1,0 +1,704 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--bg:#f0f4ff;--bg2:#e8edf8;--bg3:#fff;--text:#1a1d2e;--text2:#5a6080;--text3:#8890a8;
+--border:#d0d8ee;--accent:#3b6fff;--accent2:#2255dd;--accentt:#fff;
+--card:#fff;--nav:#fff;--danger:#e24b4a;--success:#1D9E75;
+}
+.dark{
+--bg:#1a1a1f;--bg2:#222228;--bg3:#2a2a32;--text:#e8eaf0;--text2:#9094a8;--text3:#5a5e72;
+--border:#333340;--accent:#5b85ff;--accent2:#3b6fff;--accentt:#fff;
+--card:#222228;--nav:#1e1e26;--danger:#e24b4a;--success:#1D9E75;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .2s,color .2s;font-size:14px;min-height:100vh;}
+
+#app-wrap{display:flex;flex-direction:column;height:100vh;min-height:700px;}
+
+nav{background:var(--nav);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:12px;height:52px;flex-shrink:0;position:relative;z-index:100;}
+.logo{font-weight:800;font-size:16px;color:var(--accent);letter-spacing:-0.5px;margin-right:8px;}
+.nav-tabs{display:flex;gap:2px;flex:1;}
+.nav-tab{padding:6px 14px;border-radius:7px;border:none;background:none;color:var(--text2);font-size:13px;cursor:pointer;transition:all .15s;font-family:inherit;}
+.nav-tab:hover{background:var(--bg2);color:var(--text);}
+.nav-tab.active{background:var(--accent);color:#fff;}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.theme-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s;}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+.user-chip{display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer;transition:all .15s;}
+.user-chip:hover{border-color:var(--accent);}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.user-name{font-size:12px;font-weight:600;color:var(--text);}
+
+.page{display:none;flex:1;overflow-y:auto;}
+.page.active{display:flex;flex-direction:column;}
+
+/* LOGIN */
+#pg-login{align-items:center;justify-content:center;background:var(--bg);}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;width:360px;max-width:90vw;}
+.login-card h2{font-size:1.5rem;font-weight:800;margin-bottom:.3rem;color:var(--text);}
+.login-card p{color:var(--text2);font-size:13px;margin-bottom:1.8rem;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color .15s;}
+.form-group input:focus{border-color:var(--accent);}
+.btn-primary{width:100%;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-primary:hover{background:var(--accent2);}
+.btn-secondary{background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 16px;font-weight:600;font-size:13px;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.login-switch{text-align:center;margin-top:14px;font-size:13px;color:var(--text2);}
+.login-switch span{color:var(--accent);cursor:pointer;font-weight:600;}
+.login-switch span:hover{text-decoration:underline;}
+.divider-row{display:flex;align-items:center;gap:10px;margin:16px 0;}
+.divider-row hr{flex:1;border:none;border-top:1px solid var(--border);}
+.divider-row span{font-size:12px;color:var(--text3);}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.social-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;cursor:pointer;font-size:12px;color:var(--text2);transition:all .15s;}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* DASHBOARD */
+#pg-dashboard{padding:24px;gap:20px;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:4px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;}
+.stat-card .slabel{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.stat-card .sval{font-size:1.8rem;font-weight:800;color:var(--text);line-height:1;}
+.stat-card .sdiff{font-size:11px;margin-top:4px;}
+.sdiff.up{color:var(--success);}
+.sdiff.down{color:var(--danger);}
+.section-title{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;}
+.activity-list{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.activity-item{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--border);}
+.activity-item:last-child{border-bottom:none;}
+.act-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.act-text{font-size:13px;color:var(--text);flex:1;}
+.act-time{font-size:12px;color:var(--text3);}
+
+/* PROJECTS */
+#pg-projects{padding:24px;gap:16px;}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.toolbar input{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;flex:1;min-width:140px;}
+.toolbar input:focus{border-color:var(--accent);}
+.sort-select{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:13px;font-family:inherit;outline:none;cursor:pointer;}
+.sort-select:focus{border-color:var(--accent);}
+.filter-chip{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--text2);font-size:12px;cursor:pointer;transition:all .15s;font-family:inherit;}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.project-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.proj-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.proj-body{padding:14px;}
+.proj-name{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+.proj-author{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:5px;margin-bottom:10px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.tag{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.proj-stats{display:flex;gap:12px;}
+.proj-stat{font-size:12px;color:var(--text3);}
+.proj-stat b{color:var(--text);font-weight:600;}
+.badge-new{background:#3b6fff22;color:var(--accent);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;border:1px solid var(--accent)44;}
+
+/* PRODUCTS */
+#pg-products{padding:24px;gap:16px;}
+.product-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.product-table{width:100%;border-collapse:collapse;}
+.product-table th{padding:11px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;background:var(--bg2);border-bottom:1px solid var(--border);}
+.product-table th.sortable{cursor:pointer;user-select:none;}
+.product-table th.sortable:hover{color:var(--accent);}
+.sort-icon{font-size:10px;margin-left:4px;opacity:.4;}
+.sort-icon.asc{opacity:1;color:var(--accent);}
+.sort-icon.desc{opacity:1;color:var(--accent);}
+.product-table td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text);}
+.product-table tr:last-child td{border-bottom:none;}
+.product-table tr:hover td{background:var(--bg2);}
+.price-badge{font-weight:700;color:var(--accent);}
+.pop-bar{width:80px;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px;}
+.pop-fill{height:100%;background:var(--accent);border-radius:3px;}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;}
+.act-btn{background:none;border:none;color:var(--text3);cursor:pointer;padding:3px 6px;border-radius:5px;font-size:14px;transition:all .15s;}
+.act-btn:hover{color:var(--danger);}
+
+/* ADD PRODUCT MODAL */
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:200;min-height:100%;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;width:400px;max-width:90vw;}
+.modal h3{font-size:1.1rem;font-weight:800;margin-bottom:1.2rem;color:var(--text);}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:1.2rem;}
+
+/* BUILDER */
+#pg-builder{display:grid;grid-template-columns:220px 1fr 200px;flex:1;overflow:hidden;}
+#pg-builder.active{display:grid;}
+.bl-sidebar{background:var(--nav);border-right:1px solid var(--border);overflow-y:auto;padding:12px;}
+.bl-sidebar h4{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+.bblocks{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.bblock{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 6px;cursor:grab;text-align:center;font-size:11px;color:var(--text2);transition:all .15s;user-select:none;}
+.bblock:hover{border-color:var(--accent);color:var(--accent);}
+.bblock .bi{font-size:16px;display:block;margin-bottom:3px;}
+.bl-canvas{background:var(--bg2);overflow-y:auto;position:relative;}
+.bl-canvas-inner{min-height:100%;padding:8px;}
+.bl-drop{min-height:40px;border:2px dashed var(--border);border-radius:8px;margin:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);transition:all .15s;}
+.bl-drop.over{border-color:var(--accent);color:var(--accent);background:var(--bg);}
+.bl-block{position:relative;cursor:pointer;}
+.bl-block:hover{outline:1px solid var(--accent)44;}
+.bl-block.sel{outline:2px solid var(--accent);}
+.bl-btoolbar{display:none;position:absolute;top:4px;right:4px;background:var(--nav);border:1px solid var(--border);border-radius:6px;padding:3px;gap:2px;z-index:10;}
+.bl-block.sel .bl-btoolbar{display:flex;}
+.bl-btoolbar button{background:none;border:none;color:var(--text3);cursor:pointer;padding:2px 5px;border-radius:4px;font-size:12px;}
+.bl-btoolbar button:hover{color:var(--text);background:var(--bg2);}
+.bl-props{background:var(--nav);border-left:1px solid var(--border);overflow-y:auto;padding:12px;}
+.bl-props h4{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+.pr{margin-bottom:12px;}
+.pr label{display:block;font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.pr input,.pr select,.pr textarea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 9px;font-size:12px;font-family:inherit;outline:none;}
+.pr input:focus,.pr select:focus,.pr textarea:focus{border-color:var(--accent);}
+.pr textarea{resize:vertical;min-height:56px;}
+.bl-gen-btn{margin:8px;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px;width:calc(100% - 16px);font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;}
+.bl-gen-btn:hover{background:var(--accent2);}
+.no-sel-msg{color:var(--text3);font-size:12px;text-align:center;padding:2rem 1rem;}
+
+/* SETTINGS */
+#pg-settings{padding:24px;gap:20px;max-width:600px;}
+.settings-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.settings-card h3{font-size:14px;font-weight:700;margin-bottom:1rem;color:var(--text);}
+.setting-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.setting-row:last-child{border-bottom:none;}
+.setting-info{flex:1;}
+.setting-info .si-label{font-size:13px;font-weight:600;color:var(--text);}
+.setting-info .si-desc{font-size:12px;color:var(--text3);margin-top:2px;}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--border);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.toggle.on{background:var(--accent);}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;}
+.toggle.on::after{left:21px;}
+.color-opts{display:flex;gap:6px;flex-wrap:wrap;}
+.copt{width:22px;height:22px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:all .12s;}
+.copt.active{border-color:var(--text);transform:scale(1.15);}
+</style>
+
+<div id="app-wrap">
+<nav>
+  <span class="logo">WebStudio</span>
+  <div class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab" onclick="goPage('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="goPage('projects')">Projekty</button>
+    <button class="nav-tab" onclick="goPage('products')">Produkty</button>
+    <button class="nav-tab" onclick="goPage('builder')">Builder</button>
+    <button class="nav-tab" onclick="goPage('settings')">Ustawienia</button>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Tryb jasny/ciemny">☀</button>
+    <div class="user-chip" onclick="goPage('login')">
+      <div class="avatar" id="user-avatar">JK</div>
+      <span class="user-name" id="user-name-nav">Jan K.</span>
+    </div>
+  </div>
+</nav>
+
+<div class="page" id="pg-login">
+  <div class="login-card">
+    <h2>Zaloguj się</h2>
+    <p>Witaj z powrotem! Wprowadź dane logowania.</p>
+    <div class="form-group"><label>Email</label><input type="email" id="login-email" value="jan@example.com" placeholder="email@domena.pl"></div>
+    <div class="form-group"><label>Hasło</label><input type="password" id="login-pass" value="••••••••" placeholder="••••••••"></div>
+    <button class="btn-primary" onclick="doLogin()">Zaloguj się</button>
+    <div class="divider-row"><hr><span>lub</span><hr></div>
+    <div class="social-row">
+      <div class="social-btn">🔵 Google</div>
+      <div class="social-btn">⚫ GitHub</div>
+    </div>
+    <div class="login-switch">Nie masz konta? <span onclick="toggleRegister()">Zarejestruj się</span></div>
+  </div>
+</div>
+
+<div class="page active" id="pg-dashboard">
+  <div style="padding:24px;display:flex;flex-direction:column;gap:20px;">
+    <div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--text);margin-bottom:4px;">Witaj, <span id="dash-name">Jan</span>! 👋</div>
+      <div style="font-size:13px;color:var(--text2);">Oto podsumowanie Twojej aktywności.</div>
+    </div>
+    <div class="dash-grid">
+      <div class="stat-card"><div class="slabel">Projekty</div><div class="sval">12</div><div class="sdiff up">↑ +3 w tym miesiącu</div></div>
+      <div class="stat-card"><div class="slabel">Produkty</div><div class="sval">48</div><div class="sdiff up">↑ +7 nowości</div></div>
+      <div class="stat-card"><div class="slabel">Wyświetlenia</div><div class="sval">2.4k</div><div class="sdiff up">↑ +18%</div></div>
+      <div class="stat-card"><div class="slabel">Przychód</div><div class="sval">8.1k</div><div class="sdiff down">↓ -2% vs ubiegły mies.</div></div>
+    </div>
+    <div>
+      <div class="section-title">Ostatnia aktywność</div>
+      <div class="activity-list">
+        <div class="activity-item"><div class="act-dot" style="background:#3b6fff"></div><div class="act-text">Opublikowano projekt <b>Portfolio Studio</b></div><div class="act-time">2 min temu</div></div>
+        <div class="activity-item"><div class="act-dot" style="background:#1D9E75"></div><div class="act-text">Dodano produkt <b>Kurs UX Design</b></div><div class="act-time">1 godz. temu</div></div>
+        <div class="activity-item"><div class="act-dot" style="background:#ffca6e"></div><div class="act-text">Nowy komentarz w projekcie <b>E-commerce Pro</b></div><div class="act-time">3 godz. temu</div></div>
+        <div class="activity-item"><div class="act-dot" style="background:#e24b4a"></div><div class="act-text">Produkt <b>Szablon Blog</b> wyczerpany</div><div class="act-time">wczoraj</div></div>
+        <div class="activity-item"><div class="act-dot" style="background:#c56eff"></div><div class="act-text">Nowy użytkownik <b>Anna W.</b> zarejestrował(a) się</div><div class="act-time">wczoraj</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-projects">
+  <div style="padding:24px;display:flex;flex-direction:column;gap:16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:1.2rem;font-weight:800;color:var(--text);">Projekty społeczności</div>
+      <button class="btn-primary" style="width:auto;padding:8px 18px;font-size:13px;" onclick="showAddProject()">+ Dodaj projekt</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="proj-search" placeholder="Szukaj projektów..." oninput="renderProjects()">
+      <select class="sort-select" id="proj-sort" onchange="renderProjects()">
+        <option value="newest">Najnowsze</option>
+        <option value="popular">Najpopularniejsze</option>
+        <option value="alpha">Alfabetycznie</option>
+        <option value="likes">Najwięcej polubień</option>
+      </select>
+      <button class="filter-chip active" data-cat="all" onclick="setProjFilter(this)">Wszystkie</button>
+      <button class="filter-chip" data-cat="agencja" onclick="setProjFilter(this)">Agencja</button>
+      <button class="filter-chip" data-cat="sklep" onclick="setProjFilter(this)">Sklep</button>
+      <button class="filter-chip" data-cat="portfolio" onclick="setProjFilter(this)">Portfolio</button>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</div>
+
+<div class="page" id="pg-products">
+  <div style="padding:24px;display:flex;flex-direction:column;gap:16px;position:relative;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:1.2rem;font-weight:800;color:var(--text);">Produkty</div>
+      <button class="btn-primary" style="width:auto;padding:8px 18px;font-size:13px;" onclick="showAddProduct()">+ Dodaj produkt</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="prod-search" placeholder="Szukaj produktów..." oninput="renderProducts()" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;flex:1;min-width:140px;">
+      <select class="sort-select" id="prod-sort" onchange="renderProducts()">
+        <option value="price-asc">Cena: rosnąco</option>
+        <option value="price-desc">Cena: malejąco</option>
+        <option value="pop-desc">Popularność: od najwyższej</option>
+        <option value="pop-asc">Popularność: od najniższej</option>
+        <option value="name">Alfabetycznie</option>
+        <option value="newest">Najnowsze</option>
+      </select>
+      <button class="filter-chip active" data-pcat="all" onclick="setProdFilter(this)">Wszystkie</button>
+      <button class="filter-chip" data-pcat="szablon" onclick="setProdFilter(this)">Szablony</button>
+      <button class="filter-chip" data-pcat="kurs" onclick="setProdFilter(this)">Kursy</button>
+      <button class="filter-chip" data-pcat="wtyczka" onclick="setProdFilter(this)">Wtyczki</button>
+    </div>
+    <div class="product-table-wrap">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Produkt</th>
+            <th class="sortable" onclick="setSortProd('name')">Nazwa <span class="sort-icon" id="si-name">↕</span></th>
+            <th class="sortable" onclick="setSortProd('price-asc')">Cena <span class="sort-icon" id="si-price">↕</span></th>
+            <th class="sortable" onclick="setSortProd('pop-desc')">Popularność <span class="sort-icon" id="si-pop">↕</span></th>
+            <th>Status</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="prod-tbody"></tbody>
+      </table>
+    </div>
+    <div id="add-product-modal" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:200;min-height:100%;">
+      <div class="modal">
+        <h3>Dodaj nowy produkt</h3>
+        <div class="form-group"><label>Nazwa produktu</label><input type="text" id="np-name" placeholder="np. Szablon Landing Page"></div>
+        <div class="form-group"><label>Kategoria</label><select id="np-cat"><option value="szablon">Szablon</option><option value="kurs">Kurs</option><option value="wtyczka">Wtyczka</option></select></div>
+        <div class="form-group"><label>Cena (PLN)</label><input type="number" id="np-price" placeholder="49" min="0"></div>
+        <div class="form-group"><label>Popularność (0–100)</label><input type="range" id="np-pop" min="0" max="100" value="50" style="width:100%;accent-color:var(--accent)"></div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="hideAddProduct()">Anuluj</button>
+          <button class="btn-primary" style="width:auto;padding:9px 20px;" onclick="addProduct()">Dodaj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pg-builder">
+  <div class="bl-sidebar">
+    <h4>Bloki</h4>
+    <div class="bblocks">
+      <div class="bblock" draggable="true" data-t="hero" ondragstart="bds(event,'hero')"><span class="bi">◈</span>Hero</div>
+      <div class="bblock" draggable="true" data-t="heading" ondragstart="bds(event,'heading')"><span class="bi">T</span>Nagłówek</div>
+      <div class="bblock" draggable="true" data-t="text" ondragstart="bds(event,'text')"><span class="bi">¶</span>Tekst</div>
+      <div class="bblock" draggable="true" data-t="button" ondragstart="bds(event,'button')"><span class="bi">⬡</span>Przycisk</div>
+      <div class="bblock" draggable="true" data-t="cards" ondragstart="bds(event,'cards')"><span class="bi">⊞</span>Karty</div>
+      <div class="bblock" draggable="true" data-t="divider" ondragstart="bds(event,'divider')"><span class="bi">—</span>Linia</div>
+      <div class="bblock" draggable="true" data-t="columns" ondragstart="bds(event,'columns')"><span class="bi">⊟</span>Kolumny</div>
+      <div class="bblock" draggable="true" data-t="contact" ondragstart="bds(event,'contact')"><span class="bi">✉</span>Kontakt</div>
+    </div>
+    <div style="margin-top:16px;">
+      <h4>Globalne</h4>
+      <div class="pr"><label>Kolor akcentu</label>
+        <div class="color-opts" id="bl-color-opts">
+          <div class="copt active" style="background:#3b6fff" data-c="#3b6fff" onclick="pickBLColor(this)"></div>
+          <div class="copt" style="background:#7fff6e" data-c="#7fff6e" onclick="pickBLColor(this)"></div>
+          <div class="copt" style="background:#ff6e8f" data-c="#ff6e8f" onclick="pickBLColor(this)"></div>
+          <div class="copt" style="background:#ffca6e" data-c="#ffca6e" onclick="pickBLColor(this)"></div>
+          <div class="copt" style="background:#c56eff" data-c="#c56eff" onclick="pickBLColor(this)"></div>
+          <div class="copt" style="background:#ff8c42" data-c="#ff8c42" onclick="pickBLColor(this)"></div>
+        </div>
+      </div>
+      <div class="pr"><label>Motyw strony</label>
+        <select class="sort-select" style="width:100%" id="bl-theme" onchange="blRender()">
+          <option value="dark">Ciemny</option><option value="light">Jasny</option>
+        </select>
+      </div>
+    </div>
+    <button class="bl-gen-btn" onclick="blGenerate()">⚡ Generuj & Pobierz</button>
+  </div>
+  <div class="bl-canvas" id="bl-canvas">
+    <div class="bl-canvas-inner" id="bl-ci">
+      <div class="bl-drop" id="bl-main-drop" ondragover="bdo(event)" ondrop="bdrop(event,null)" ondragleave="bdl(event)">+ przeciągnij blok</div>
+    </div>
+  </div>
+  <div class="bl-props" id="bl-props-panel">
+    <h4>Właściwości</h4>
+    <div class="no-sel-msg" id="bl-no-sel">← kliknij blok</div>
+    <div id="bl-props-body"></div>
+  </div>
+</div>
+
+<div class="page" id="pg-settings">
+  <div style="padding:24px;display:flex;flex-direction:column;gap:20px;max-width:600px;">
+    <div style="font-size:1.2rem;font-weight:800;color:var(--text);">Ustawienia</div>
+    <div class="settings-card">
+      <h3>Wygląd</h3>
+      <div class="setting-row">
+        <div class="setting-info"><div class="si-label">Tryb ciemny</div><div class="si-desc">Przełącz między jasnym a ciemnym motywem</div></div>
+        <button class="toggle" id="dark-toggle" onclick="toggleTheme()"></button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info"><div class="si-label">Kolor akcentu</div><div class="si-desc">Główny kolor interfejsu</div></div>
+        <div class="color-opts">
+          <div class="copt active" style="background:#3b6fff" data-ac="#3b6fff #2255dd" onclick="setAccent(this)"></div>
+          <div class="copt" style="background:#7fff6e" data-ac="#7fff6e #5dcc4f" onclick="setAccent(this)"></div>
+          <div class="copt" style="background:#ff6e8f" data-ac="#ff6e8f #dd4d70" onclick="setAccent(this)"></div>
+          <div class="copt" style="background:#c56eff" data-ac="#c56eff #a040e0" onclick="setAccent(this)"></div>
+          <div class="copt" style="background:#ff8c42" data-ac="#ff8c42 #e06820" onclick="setAccent(this)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h3>Konto</h3>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Imię i nazwisko</div><div class="si-desc" id="set-username-disp">Jan Kowalski</div></div><button class="btn-secondary" onclick="editName()">Edytuj</button></div>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Email</div><div class="si-desc">jan@example.com</div></div></div>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Plan</div><div class="si-desc">Pro — 49 PLN/mies.</div></div><button class="btn-secondary">Zarządzaj</button></div>
+    </div>
+    <div class="settings-card">
+      <h3>Powiadomienia</h3>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Powiadomienia email</div><div class="si-desc">Otrzymuj raporty tygodniowe</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Nowe komentarze</div><div class="si-desc">Powiadomienie gdy ktoś skomentuje</div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Promocje</div><div class="si-desc">Oferty specjalne i nowości</div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+    </div>
+    <div class="settings-card">
+      <h3>Niebezpieczna strefa</h3>
+      <div class="setting-row"><div class="setting-info"><div class="si-label">Usuń konto</div><div class="si-desc">Tej operacji nie można cofnąć</div></div><button class="btn-secondary" style="color:var(--danger);border-color:var(--danger)">Usuń</button></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+let isDark=false;
+let currentUser={name:'Jan Kowalski',initials:'JK',short:'Jan K.'};
+let projFilter='all', prodFilter='all';
+
+function toggleTheme(){
+  isDark=!isDark;
+  document.body.classList.toggle('dark',isDark);
+  document.getElementById('theme-toggle').textContent=isDark?'☀':'🌙';
+  const dt=document.getElementById('dark-toggle');
+  if(dt)dt.classList.toggle('on',isDark);
+}
+
+function setAccent(el){
+  document.querySelectorAll('.color-opts .copt').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const [a,a2]=(el.dataset.ac||'#3b6fff #2255dd').split(' ');
+  document.documentElement.style.setProperty('--accent',a);
+  document.documentElement.style.setProperty('--accent2',a2||a);
+}
+
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('pg-'+name);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const map={dashboard:0,projects:1,products:2,builder:3,settings:4,login:-1};
+  const idx=map[name];
+  const tabs=document.querySelectorAll('.nav-tab');
+  if(idx>=0&&tabs[idx])tabs[idx].classList.add('active');
+  if(name==='products')renderProducts();
+  if(name==='projects')renderProjects();
+}
+
+function doLogin(){
+  const email=document.getElementById('login-email').value;
+  const name=email.split('@')[0].replace(/\./g,' ');
+  const parts=name.trim().split(' ');
+  const initials=(parts[0]?.[0]||'U').toUpperCase()+(parts[1]?.[0]||'').toUpperCase();
+  currentUser={name:name||'Użytkownik',initials,short:(parts[0]||'Użytkownik')+'.'};
+  document.getElementById('user-avatar').textContent=initials||'U';
+  document.getElementById('user-name-nav').textContent=currentUser.short;
+  document.getElementById('dash-name').textContent=parts[0]||'Użytkowniku';
+  document.getElementById('set-username-disp').textContent=name;
+  goPage('dashboard');
+}
+
+function toggleRegister(){
+  const card=document.querySelector('.login-card');
+  const isReg=card.querySelector('h2').textContent==='Zarejestruj się';
+  card.querySelector('h2').textContent=isReg?'Zaloguj się':'Zarejestruj się';
+  card.querySelector('p').textContent=isReg?'Witaj z powrotem! Wprowadź dane logowania.':'Utwórz nowe konto — to nic nie kosztuje.';
+  card.querySelector('.login-switch span').textContent=isReg?'Zarejestruj się':'Zaloguj się';
+  card.querySelector('.login-switch').innerHTML=isReg?'Nie masz konta? <span onclick="toggleRegister()">Zarejestruj się</span>':'Masz już konto? <span onclick="toggleRegister()">Zaloguj się</span>';
+  card.querySelector('.btn-primary').textContent=isReg?'Zaloguj się':'Zarejestruj się';
+}
+
+function editName(){
+  const n=prompt('Nowe imię i nazwisko:',currentUser.name);
+  if(n){
+    currentUser.name=n;
+    document.getElementById('set-username-disp').textContent=n;
+    const parts=n.trim().split(' ');
+    currentUser.initials=(parts[0]?.[0]||'U').toUpperCase()+(parts[1]?.[0]||'').toUpperCase();
+    currentUser.short=parts[0]+'.';
+    document.getElementById('user-avatar').textContent=currentUser.initials;
+    document.getElementById('user-name-nav').textContent=currentUser.short;
+    document.getElementById('dash-name').textContent=parts[0];
+  }
+}
+
+const projects=[
+  {id:1,name:'Portfolio Studio',author:'Anna W.',cat:'portfolio',likes:234,views:1820,icon:'🎨',color:'#6eb4ff22',tags:['Design','Minimalizm'],isNew:true},
+  {id:2,name:'E-commerce Pro',author:'Marek K.',cat:'sklep',likes:189,views:3200,icon:'🛒',color:'#7fff6e22',tags:['Sklep','React'],isNew:false},
+  {id:3,name:'Agency Bold',author:'Kasia L.',cat:'agencja',likes:312,views:2100,icon:'🚀',color:'#c56eff22',tags:['Agencja','Bold'],isNew:true},
+  {id:4,name:'Blog Minimalist',author:'Piotr S.',cat:'portfolio',likes:98,views:890,icon:'📝',color:'#ffca6e22',tags:['Blog','Tekst'],isNew:false},
+  {id:5,name:'Food Delivery',author:'Ola M.',cat:'sklep',likes:445,views:4100,icon:'🍕',color:'#ff6e8f22',tags:['Restauracja','App'],isNew:false},
+  {id:6,name:'Tech Startup',author:'Dawid R.',cat:'agencja',likes:267,views:2800,icon:'💡',color:'#ff8c4222',tags:['SaaS','Startup'],isNew:true},
+  {id:7,name:'Foto Portfolio',author:'Marta N.',cat:'portfolio',likes:156,views:1300,icon:'📷',color:'#6eb4ff22',tags:['Fotografia'],isNew:false},
+  {id:8,name:'Beauty Shop',author:'Zofia P.',cat:'sklep',likes:201,views:2400,icon:'💄',color:'#ff6e8f22',tags:['Uroda','E-sklep'],isNew:true},
+];
+
+function setProjFilter(el){
+  document.querySelectorAll('[data-cat]').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  projFilter=el.dataset.cat;
+  renderProjects();
+}
+
+function renderProjects(){
+  const q=(document.getElementById('proj-search').value||'').toLowerCase();
+  const sort=document.getElementById('proj-sort').value;
+  let list=projects.filter(p=>(projFilter==='all'||p.cat===projFilter)&&(!q||p.name.toLowerCase().includes(q)||p.author.toLowerCase().includes(q)));
+  if(sort==='popular')list.sort((a,b)=>b.views-a.views);
+  else if(sort==='alpha')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==='likes')list.sort((a,b)=>b.likes-a.likes);
+  else list.sort((a,b)=>b.id-a.id);
+  const catColor={portfolio:'#6eb4ff',sklep:'#7fff6e',agencja:'#c56eff'};
+  document.getElementById('projects-grid').innerHTML=list.map(p=>`
+    <div class="project-card">
+      <div class="proj-thumb" style="background:${p.color}">${p.icon}</div>
+      <div class="proj-body">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <div class="proj-name">${p.name}</div>
+          ${p.isNew?'<span class="badge-new">NOWY</span>':''}
+        </div>
+        <div class="proj-author"><span>👤</span>${p.author}</div>
+        <div class="proj-tags">${p.tags.map(t=>`<span class="tag" style="background:${catColor[p.cat]||'#6eb4ff'}22;color:${catColor[p.cat]||'#6eb4ff'}">${t}</span>`).join('')}</div>
+        <div class="proj-stats">
+          <div class="proj-stat">❤ <b>${p.likes}</b></div>
+          <div class="proj-stat">👁 <b>${p.views.toLocaleString()}</b></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+let products=[
+  {id:1,name:'Szablon Landing Page',cat:'szablon',price:49,pop:88,status:'active',icon:'🌐',added:5},
+  {id:2,name:'Kurs UX Design',cat:'kurs',price:299,pop:95,status:'active',icon:'🎓',added:3},
+  {id:3,name:'Wtyczka SEO Pro',cat:'wtyczka',price:79,pop:72,status:'active',icon:'🔍',added:8},
+  {id:4,name:'Szablon Portfolio',cat:'szablon',price:29,pop:60,status:'draft',icon:'🎨',added:10},
+  {id:5,name:'Kurs React Zaawansowany',cat:'kurs',price:399,pop:82,status:'active',icon:'⚛',added:1},
+  {id:6,name:'Wtyczka Analytics',cat:'wtyczka',price:59,pop:55,status:'active',icon:'📊',added:7},
+];
+
+function setProdFilter(el){
+  document.querySelectorAll('[data-pcat]').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  prodFilter=el.dataset.pcat;
+  renderProducts();
+}
+
+function setSortProd(s){
+  document.getElementById('prod-sort').value=s;
+  renderProducts();
+}
+
+function renderProducts(){
+  const q=(document.getElementById('prod-search').value||'').toLowerCase();
+  const sort=document.getElementById('prod-sort').value;
+  let list=products.filter(p=>(prodFilter==='all'||p.cat===prodFilter)&&(!q||p.name.toLowerCase().includes(q)));
+  if(sort==='price-asc')list.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc')list.sort((a,b)=>b.price-a.price);
+  else if(sort==='pop-desc')list.sort((a,b)=>b.pop-a.pop);
+  else if(sort==='pop-asc')list.sort((a,b)=>a.pop-b.pop);
+  else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>a.added-b.added);
+  ['name','price','pop'].forEach(k=>{const el=document.getElementById('si-'+k);if(el)el.textContent='↕';el&&el.classList.remove('asc','desc');});
+  if(sort.startsWith('price')){const el=document.getElementById('si-price');if(el){el.textContent=sort==='price-asc'?'↑':'↓';el.className='sort-icon '+(sort==='price-asc'?'asc':'desc');}}
+  if(sort.startsWith('pop')){const el=document.getElementById('si-pop');if(el){el.textContent=sort==='pop-desc'?'↓':'↑';el.className='sort-icon '+(sort==='pop-desc'?'desc':'asc');}}
+  if(sort==='name'){const el=document.getElementById('si-name');if(el){el.textContent='↑';el.className='sort-icon asc';}}
+  const catColor={szablon:'#3b6fff',kurs:'#1D9E75',wtyczka:'#c56eff'};
+  const catLabel={szablon:'Szablon',kurs:'Kurs',wtyczka:'Wtyczka'};
+  document.getElementById('prod-tbody').innerHTML=list.map(p=>`<tr>
+    <td>${p.icon}</td>
+    <td><b style="color:var(--text)">${p.name}</b><br><span class="tag" style="background:${catColor[p.cat]||'#aaa'}22;color:${catColor[p.cat]||'#aaa'};font-size:11px;padding:2px 8px;border-radius:10px">${catLabel[p.cat]||p.cat}</span></td>
+    <td><span class="price-badge">${p.price} PLN</span></td>
+    <td><div class="pop-bar"><div class="pop-fill" style="width:${p.pop}%"></div></div>${p.pop}%</td>
+    <td><span class="status-dot" style="background:${p.status==='active'?'var(--success)':'var(--text3)'}"></span>${p.status==='active'?'Aktywny':'Szkic'}</td>
+    <td><button class="act-btn" onclick="deleteProduct(${p.id})" title="Usuń">✕</button></td>
+  </tr>`).join('');
+}
+
+function showAddProduct(){document.getElementById('add-product-modal').style.display='flex';}
+function hideAddProduct(){document.getElementById('add-product-modal').style.display='none';}
+function addProduct(){
+  const name=document.getElementById('np-name').value.trim();
+  const cat=document.getElementById('np-cat').value;
+  const price=parseFloat(document.getElementById('np-price').value)||0;
+  const pop=parseInt(document.getElementById('np-pop').value)||50;
+  if(!name)return;
+  const icons={szablon:'🌐',kurs:'🎓',wtyczka:'🔍'};
+  products.unshift({id:Date.now(),name,cat,price,pop,status:'active',icon:icons[cat]||'📦',added:0});
+  hideAddProduct();
+  document.getElementById('np-name').value='';
+  document.getElementById('np-price').value='';
+  renderProducts();
+}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);renderProducts();}
+
+function showAddProject(){
+  const name=prompt('Nazwa projektu:');
+  if(!name)return;
+  const cats=['portfolio','sklep','agencja'];
+  const icons=['🎨','🛒','🚀','💡','📷','💄'];
+  const colors=['#6eb4ff22','#7fff6e22','#c56eff22','#ff6e8f22','#ffca6e22'];
+  const newP={id:Date.now(),name,author:currentUser.name,cat:cats[Math.floor(Math.random()*cats.length)],likes:0,views:0,icon:icons[Math.floor(Math.random()*icons.length)],color:colors[Math.floor(Math.random()*colors.length)],tags:['Nowy'],isNew:true};
+  projects.unshift(newP);
+  renderProjects();
+}
+
+let blBlocks=[],blSelected=null,blDragType=null,blDragId=null;
+const blDefaults={
+  hero:{title:'Twoja Marka',subtitle:'Opis strony.',btn:'Dowiedz się więcej'},
+  heading:{text:'Nagłówek',level:2,align:'left'},
+  text:{content:'Treść akapitu.',align:'left',size:15},
+  button:{label:'Kliknij',href:'#',style:'filled',align:'center'},
+  cards:{t1:'Usługa 1',d1:'Opis',t2:'Usługa 2',d2:'Opis',t3:'Usługa 3',d3:'Opis'},
+  divider:{style:'solid',space:2},
+  columns:{left:'Lewa\nTreść',right:'Prawa\nTreść',ratio:50},
+  contact:{title:'Kontakt',email:'hello@example.com'},
+};
+let blAccent='#3b6fff', blTheme='dark';
+
+function uid2(){return Math.random().toString(36).slice(2,8);}
+function bds(e,t){blDragType=t;blDragId=null;}
+function bdo(e){e.preventDefault();e.currentTarget.classList.add('over');}
+function bdl(e){e.currentTarget.classList.remove('over');}
+function bdrop(e,afterId){
+  e.preventDefault();e.currentTarget.classList.remove('over');
+  if(blDragId){
+    const i=blBlocks.findIndex(b=>b.id===blDragId);
+    if(i<0)return;
+    const[m]=blBlocks.splice(i,1);
+    if(afterId===null)blBlocks.push(m);
+    else{const ti=blBlocks.findIndex(b=>b.id===afterId);blBlocks.splice(ti,0,m);}
+    blRender();return;
+  }
+  if(!blDragType)return;
+  const nb={id:uid2(),type:blDragType,props:{...blDefaults[blDragType]}};
+  if(afterId===null)blBlocks.push(nb);
+  else{const ti=blBlocks.findIndex(b=>b.id===afterId);blBlocks.splice(ti,0,nb);}
+  blRender();blSelect(nb.id);
+}
+
+function blRender(){
+  blTheme=document.getElementById('bl-theme').value;
+  const ci=document.getElementById('bl-ci');ci.innerHTML='';
+  if(!blBlocks.length){const d=document.createElement('div');d.className='bl-drop';d.id='bl-main-drop';d.textContent='+ przeciągnij blok';d.ondragover=bdo;d.ondrop=e=>bdrop(e,null);d.ondragleave=bdl;ci.appendChild(d);return;}
+  blBlocks.forEach(bl=>{
+    const dz=document.createElement('div');dz.className='bl-drop';dz.style.minHeight='16px';dz.style.margin='3px 6px';
+    dz.ondragover=bdo;dz.ondrop=e=>bdrop(e,bl.id);dz.ondragleave=bdl;ci.appendChild(dz);
+    const w=document.createElement('div');w.className='bl-block'+(blSelected===bl.id?' sel':'');w.id='bb-'+bl.id;
+    w.onclick=e=>{e.stopPropagation();blSelect(bl.id);};
+    w.draggable=true;w.ondragstart=e=>{blDragId=bl.id;blDragType=null;};
+    w.innerHTML=blPreview(bl)+`<div class="bl-btoolbar"><button onclick="event.stopPropagation();blMv('${bl.id}',-1)">↑</button><button onclick="event.stopPropagation();blMv('${bl.id}',1)">↓</button><button onclick="event.stopPropagation();blDup('${bl.id}')">⊕</button><button onclick="event.stopPropagation();blDel('${bl.id}')" style="color:var(--danger)">✕</button></div>`;
+    ci.appendChild(w);
+  });
+  const dz2=document.createElement('div');dz2.className='bl-drop';dz2.style.margin='3px 6px 16px';dz2.textContent='+ dodaj blok';
+  dz2.ondragover=bdo;dz2.ondrop=e=>bdrop(e,null);dz2.ondragleave=bdl;ci.appendChild(dz2);
+}
+
+function blPreview(bl){
+  const p=bl.props,ac=blAccent,rr='10px';
+  const isDk=blTheme==='dark';
+  const bg=isDk?'#0d0d0d':'#fafafa',tc=isDk?'#f0f0f0':'#111',mc=isDk?'#888':'#666',bc=isDk?'#2a2a2a':'#ddd',cardBg=isDk?'#161616':'#fff';
+  const ff="system-ui,sans-serif";const pd='2rem 1.5rem';
+  switch(bl.type){
+    case 'hero':return`<div style="padding:3rem 1.5rem;background:${bg};text-align:center;font-family:${ff}"><h1 style="font-size:2rem;font-weight:900;color:${tc};margin-bottom:.5rem">${p.title}</h1><p style="color:${mc};margin-bottom:1rem;font-size:.9rem">${p.subtitle}</p><a style="display:inline-block;background:${ac};color:#fff;padding:9px 22px;border-radius:${rr};font-weight:700;text-decoration:none;font-size:13px">${p.btn}</a></div>`;
+    case 'heading':return`<div style="padding:${pd};background:${bg};font-family:${ff}"><h${p.level||2} style="color:${tc};text-align:${p.align||'left'};font-size:${[0,1.8,1.4,1.1][p.level||2]||1.4}rem">${p.text}</h${p.level||2}></div>`;
+    case 'text':return`<div style="padding:${pd};background:${bg};font-family:${ff}"><p style="color:${mc};font-size:${p.size||15}px;text-align:${p.align||'left'};line-height:1.7">${p.content}</p></div>`;
+    case 'button':return`<div style="padding:${pd};background:${bg};text-align:${p.align||'center'};font-family:${ff}"><a style="display:inline-block;${p.style==='outline'?`background:transparent;border:2px solid ${ac};color:${ac}`:`background:${ac};color:#fff`};padding:9px 22px;border-radius:${rr};font-weight:700;text-decoration:none;font-size:13px">${p.label}</a></div>`;
+    case 'cards':return`<div style="padding:${pd};background:${bg};font-family:${ff}"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">${[[p.t1,p.d1],[p.t2,p.d2],[p.t3,p.d3]].map(([t,d])=>`<div style="border:1px solid ${bc};border-radius:${rr};padding:1rem;border-top:3px solid ${ac};background:${cardBg}"><b style="color:${tc};font-size:13px;display:block;margin-bottom:4px">${t}</b><p style="color:${mc};font-size:12px;line-height:1.5">${d}</p></div>`).join('')}</div></div>`;
+    case 'divider':return`<div style="padding:${p.space||2}rem 1.5rem;background:${bg}"><hr style="border:none;border-top:${p.style==='dashed'?`2px dashed ${bc}`:p.style==='thick'?`3px solid ${ac}`:`1px solid ${bc}`}"></div>`;
+    case 'columns':{const[lt,...lr]=(p.left||'').split('\n');const[rt,...rr2]=(p.right||'').split('\n');const r=p.ratio||50;return`<div style="padding:${pd};background:${bg};display:grid;grid-template-columns:${r}fr ${100-r}fr;gap:1.5rem;font-family:${ff}"><div><b style="color:${tc};display:block;margin-bottom:4px;font-size:13px">${lt}</b><p style="color:${mc};font-size:13px;line-height:1.6">${lr.join(' ')}</p></div><div><b style="color:${tc};display:block;margin-bottom:4px;font-size:13px">${rt}</b><p style="color:${mc};font-size:13px;line-height:1.6">${rr2.join(' ')}</p></div></div>`;}
+    case 'contact':return`<div style="padding:${pd};background:${bg};font-family:${ff}"><h2 style="font-size:1.2rem;color:${tc};margin-bottom:1rem">${p.title}</h2><div style="display:flex;flex-direction:column;gap:8px;max-width:360px"><input placeholder="Imię" style="padding:9px 12px;background:${cardBg};border:1px solid ${bc};border-radius:${rr};color:${tc};font-size:13px"><input placeholder="Email" style="padding:9px 12px;background:${cardBg};border:1px solid ${bc};border-radius:${rr};color:${tc};font-size:13px"><button style="background:${ac};color:#fff;border:none;padding:9px;border-radius:${rr};font-weight:700;font-size:13px">Wyślij →</button></div></div>`;
+    default:return`<div style="padding:1.5rem;background:#1a1a1a;color:#555;text-align:center;font-size:12px">[${bl.type}]</div>`;
+  }
+}
+
+function blSelect(id){
+  blSelected=id;blRender();
+  const bl=blBlocks.find(b=>b.id===id);
+  if(!bl)return;
+  document.getElementById('bl-no-sel').style.display='none';
+  const pb=document.getElementById('bl-props-body');
+  const p=bl.props;
+  const f=(label,key,type='text',opts)=>{
+    if(type==='text')return`<div class="pr"><label>${label}</label><input type="text" value="${(p[key]||'').replace(/"/g,'&quot;')}" oninput="blPropUpdate('${bl.id}','${key}',this.value)"></div>`;
+    if(type==='select')return`<div class="pr"><label>${label}</label><select onchange="blPropUpdate('${bl.id}','${key}',this.value)">${(opts||[]).map(o=>`<option value="${o.v}"${p[key]==o.v?' selected':''}>${o.l}</option>`).join('')}</select></div>`;
+    if(type==='range')return`<div class="pr"><label>${label} <span style="color:var(--accent);font-family:monospace">${p[key]||opts.def}${opts.u||''}</span></label><input type="range" min="${opts.min}" max="${opts.max}" step="${opts.s||1}" value="${p[key]||opts.def}" oninput="this.previousElementSibling.lastChild.textContent=this.value+'${opts.u||''}';blPropUpdate('${bl.id}','${key}',+this.value)"></div>`;
+    if(type==='textarea')return`<div class="pr"><label>${label}</label><textarea oninput="blPropUpdate('${bl.id}','${key}',this.value)">${p[key]||''}</textarea></div>`;
+    return'';
+  };
+  let h='';
+  if(bl.type==='hero'){h+=f('Tytuł','title');h+=f('Podtytuł','subtitle');h+=f('Przycisk','btn');}
+  if(bl.type==='heading'){h+=f('Tekst','text');h+=f('Poziom','level','select',[{v:1,l:'H1'},{v:2,l:'H2'},{v:3,l:'H3'}]);h+=f('Wyrównanie','align','select',[{v:'left',l:'Lewo'},{v:'center',l:'Środek'},{v:'right',l:'Prawo'}]);}
+  if(bl.type==='text'){h+=f('Treść','content','textarea');h+=f('Rozmiar','size','range',{min:12,max:24,def:15,u:'px'});}
+  if(bl.type==='button'){h+=f('Etykieta','label');h+=f('Link','href');h+=f('Styl','style','select',[{v:'filled',l:'Wypełniony'},{v:'outline',l:'Obramowany'}]);}
+  if(bl.type==='cards'){h+=f('Tytuł 1','t1');h+=f('Opis 1','d1');h+=f('Tytuł 2','t2');h+=f('Tytuł 3','t3');}
+  if(bl.type==='divider'){h+=f('Styl','style','select',[{v:'solid',l:'Linia'},{v:'dashed',l:'Przerywana'},{v:'thick',l:'Gruba'}]);h+=f('Odstęp','space','range',{min:0,max:8,def:2,u:'rem'});}
+  if(bl.type==='columns'){h+=f('Lewa (tytuł\\nopis)','left','textarea');h+=f('Prawa','right','textarea');h+=f('Podział','ratio','range',{min:20,max:80,def:50,u:'%'});}
+  if(bl.type==='contact'){h+=f('Tytuł','title');h+=f('Email','email');}
+  pb.innerHTML=h;
+}
+
+function blPropUpdate(id,key,val){
+  const bl=blBlocks.find(b=>b.id===id);if(!bl)return;
+  bl.props[key]=val;
+  const el=document.getElementById('bb-'+id);
+  if(el){const tb=el.querySelector('.bl-btoolbar').outerHTML;el.innerHTML=blPreview(bl)+tb;}
+}
+
+function blMv(id,d){const i=blBlocks.findIndex(b=>b.id===id);const ni=i+d;if(ni<0||ni>=blBlocks.length)return;[blBlocks[i],blBlocks[ni]]=[blBlocks[ni],blBlocks[i]];blRender();}
+function blDup(id){const i=blBlocks.findIndex(b=>b.id===id);const c={id:uid2(),type:blBlocks[i].type,props:{...blBlocks[i].props}};blBlocks.splice(i+1,0,c);blRender();}
+function blDel(id){blBlocks=blBlocks.filter(b=>b.id!==id);if(blSelected===id){blSelected=null;document.getElementById('bl-no-sel').style.display='block';document.getElementById('bl-props-body').innerHTML='';}blRender();}
+
+function pickBLColor(el){document.querySelectorAll('#bl-color-opts .copt').forEach(c=>c.classList.remove('active'));el.classList.add('active');blAccent=el.dataset.c;blRender();}
+
+function blGenerate(){
+  if(!blBlocks.length){alert('Dodaj bloki na płótno!');return;}
+  const isDk=blTheme==='dark';
+  const bg=isDk?'#0d0d0d':'#fafafa',tc=isDk?'#f0f0f0':'#111',mc=isDk?'#888':'#666',bc=isDk?'#2a2a2a':'#ddd',cardBg=isDk?'#161616':'#fff';
+  const html=`<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moja Strona</title><style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:system-ui,sans-serif;background:${bg};color:${tc};}a{text-decoration:none;}</style></head><body>${blBlocks.map(bl=>blPreview(bl)).join('\n')}</body></html>`;
+  const b=new Blob([html],{type:'text/html'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='strona.html';a.click();URL.revokeObjectURL(u);
+}
+
+document.getElementById('bl-canvas').onclick=e=>{if(e.target===e.currentTarget||e.target.id==='bl-ci'){blSelected=null;document.querySelectorAll('.bl-block').forEach(el=>el.classList.remove('sel'));document.getElementById('bl-no-sel').style.display='block';document.getElementById('bl-props-body').innerHTML='';}};
+
+goPage('dashboard');
+renderProducts();
+renderProjects();
+</script>
